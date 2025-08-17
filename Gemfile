@@ -43,6 +43,7 @@ gem "thruster", require: false
 gem "csv"
 gem "kaminari"
 gem "rspec-rails", group: [ :development, :test ]
+gem "rails-controller-testing"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
