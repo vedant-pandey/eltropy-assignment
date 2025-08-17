@@ -1,11 +1,14 @@
 class NewsArticlesController < ApplicationController
-  before_action :set_news_article, only: [:show]
+  before_action :set_news_article, only: [ :show ]
 
   def index
     @news_articles = NewsArticle.all
     @news_articles = @news_articles.by_category(params[:category])
     @news_articles = @news_articles.by_author(params[:author])
-    
+
+    # Pagination (10 articles per page)
+    @news_articles = @news_articles.page(params[:page]).per(10)
+
     # Get unique categories and authors for filter dropdowns
     @categories = NewsArticle.distinct.pluck(:category).sort
     @authors = NewsArticle.distinct.pluck(:author).sort

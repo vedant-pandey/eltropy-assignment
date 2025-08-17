@@ -26,8 +26,30 @@
       <strong>Category:</strong> <%= article.category %> |
       <strong>Likes:</strong> <%= article.total_likes %>
     </div>
+    
+    <% if article.like_counts.any? %>
+      <div class="likes-chart">
+        <strong>Likes Trend:</strong>
+        <div class="bar-chart">
+          <% max_likes = article.like_counts.values.max.to_f %>
+          <% article.like_counts.each do |date, count| %>
+            <div class="bar-container">
+              <div class="bar" style="height: <%= (count / max_likes * 60).to_i %>px" title="<%= date %>: <%= count %> likes">
+                <span class="bar-value"><%= count %></span>
+              </div>
+              <div class="bar-label"><%= Date.parse(date).strftime("%m/%d") %></div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    
     <div class="excerpt">
       <%= article.body_excerpt %>
     </div>
   </div>
 <% end %>
+
+<div class="pagination">
+  <%= paginate @news_articles %>
+</div>

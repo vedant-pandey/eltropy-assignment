@@ -1,25 +1,83 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Eltropy Assignment" %></title>
+    <title>News App</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
-    <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
+    
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; }
+      .article { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; }
+      .filters { margin-bottom: 20px; padding: 15px; background: #f5f5f5; }
+      .meta { color: #666; font-size: 0.9em; margin: 5px 0; }
+      .excerpt { margin-top: 10px; }
+      h1 { color: #333; }
+      a { color: #0066cc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      
+      /* Bar chart styles */
+      .likes-chart { margin: 10px 0; }
+      .bar-chart { 
+        display: flex; 
+        align-items: flex-end; 
+        height: 80px; 
+        gap: 5px;
+        margin-top: 5px;
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+      }
+      .bar-container { 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center;
+        flex: 1;
+        max-width: 50px;
+      }
+      .bar { 
+        background: #4CAF50; 
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        position: relative;
+        min-height: 20px;
+        border-radius: 2px 2px 0 0;
+      }
+      .bar:hover { background: #45a049; }
+      .bar-value { 
+        font-size: 10px; 
+        color: white;
+        padding: 2px;
+        font-weight: bold;
+      }
+      .bar-label { 
+        font-size: 9px; 
+        color: #666;
+        margin-top: 2px;
+      }
+      
+      /* Pagination styles */
+      .pagination {
+        margin: 20px 0;
+        text-align: center;
+      }
+      .pagination span, .pagination a {
+        padding: 5px 10px;
+        margin: 0 2px;
+        border: 1px solid #ddd;
+        text-decoration: none;
+        color: #333;
+      }
+      .pagination .current {
+        background: #0066cc;
+        color: white;
+        border-color: #0066cc;
+      }
+      .pagination a:hover {
+        background: #f5f5f5;
+      }
+    </style>
   </head>
 
   <body>
