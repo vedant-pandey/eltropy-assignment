@@ -11,4 +11,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  root 'news_articles#index'
+  resources :news_articles, only: [:index, :show]
 end

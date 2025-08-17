@@ -1,0 +1,33 @@
+<h1>News Articles</h1>
+
+<div class="filters">
+  <%= form_with(url: news_articles_path, method: :get, local: true) do |f| %>
+    <label for="category">Category:</label>
+    <%= select_tag :category, 
+        options_for_select([''] + @categories, params[:category]),
+        prompt: 'All Categories' %>
+    
+    <label for="author">Author:</label>
+    <%= select_tag :author,
+        options_for_select([''] + @authors, params[:author]),
+        prompt: 'All Authors' %>
+    
+    <%= submit_tag 'Filter' %>
+    <%= link_to 'Clear Filters', news_articles_path %>
+  <% end %>
+</div>
+
+<% @news_articles.each do |article| %>
+  <div class="article">
+    <h2><%= link_to article.title, news_article_path(article) %></h2>
+    <div class="meta">
+      <strong>Date:</strong> <%= article.publication_date %> |
+      <strong>Author:</strong> <%= article.author %> |
+      <strong>Category:</strong> <%= article.category %> |
+      <strong>Likes:</strong> <%= article.total_likes %>
+    </div>
+    <div class="excerpt">
+      <%= article.body_excerpt %>
+    </div>
+  </div>
+<% end %>

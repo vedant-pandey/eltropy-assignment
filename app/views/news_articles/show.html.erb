@@ -1,0 +1,14 @@
+<h1><%= @news_article.title %></h1>
+
+<div class="meta">
+  <strong>Publication Date:</strong> <%= @news_article.publication_date %><br>
+  <strong>Author:</strong> <%= @news_article.author %><br>
+  <strong>Category:</strong> <%= @news_article.category %><br>
+  <strong>Total Likes:</strong> <%= @news_article.total_likes %>
+</div>
+
+<div style="margin-top: 20px;">
+  <%= raw @news_article.body %>
+</div>
+
+<p><%= link_to 'Back to Articles', news_articles_path %></p>
